@@ -30,17 +30,18 @@ h1{font-size:22px;margin:14px 0 6px}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
 .pills a,.pills button{height:36px;padding:0 16px;display:inline-flex;align-items:center;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);border-radius:11px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
 .pills a:hover,.pills button:hover{background:rgba(255,255,255,.14)}
-#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(14px) saturate(1.2);z-index:20;align-items:center;justify-content:center;padding:20px}
-.modal-card{width:min(360px,92vw);text-align:center;padding:34px 28px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(28,28,36,.92),rgba(10,10,14,.94));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-card{position:relative;overflow:hidden;width:min(380px,92vw);text-align:center;padding:36px 30px 30px;border-radius:28px;background:rgba(8,8,12,.82);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.7);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.modal-card:before,.modal-card:after{content:"";position:absolute;top:96px;width:54px;height:96px;background:repeating-linear-gradient(100deg,transparent 0 10px,rgba(255,51,85,.55) 10px 14px,transparent 14px 24px);transform:skewX(-14deg);opacity:.7}
+.modal-card:before{left:22px}.modal-card:after{right:22px;transform:skewX(14deg)}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-.modal-icon{width:58px;height:58px;margin:0 auto 16px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:25px;color:#fff;background:linear-gradient(145deg,rgba(255,51,85,.85),rgba(140,10,40,.85));box-shadow:0 12px 30px rgba(255,51,85,.35),inset 0 1px 0 rgba(255,255,255,.35)}
-.modal-title{font-size:18px;font-weight:800;letter-spacing:.2px}
-.modal-sub{font-size:12.5px;color:rgba(255,255,255,.5);margin:7px 0 24px;word-break:break-all}
-.modal-btns{display:grid;gap:10px}
-#modalYes{padding:14px;border-radius:14px;background:linear-gradient(145deg,#ff3355,#c40f35);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(255,51,85,.35);transition:.2s}
-#modalYes:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(255,51,85,.45)}
-#modalNo{padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.85);font-weight:700;transition:.2s}
-#modalNo:hover{background:rgba(255,255,255,.11)}
+.modal-pfp{width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,51,85,.75);box-shadow:0 0 34px rgba(255,51,85,.35)}
+.modal-name{font-size:22px;font-weight:800;margin:14px 0 8px}
+.modal-title{font-size:16px;color:rgba(255,255,255,.72);margin-bottom:26px}
+.modal-btns{display:grid;gap:11px;position:relative;z-index:1}
+#modalYes{padding:15px;border-radius:999px;background:#ff3355;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 30px rgba(255,51,85,.35);transition:.2s}
+#modalYes:hover{transform:translateY(-1px)}
+#modalNo{padding:14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(255,255,255,.88);font-weight:700}
 </style></head><body>
 <div id="enter">is this really what you wanted?</div><canvas id="snow"></canvas>
 <main><section class="card">
@@ -57,9 +58,9 @@ check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> Â
 </section></main>
 <div id="modal">
 <div class="modal-card">
-<div class="modal-icon" id="modalIcon">â†—</div>
+<img class="modal-pfp" src="assets/pfp.jpg" alt="">
+<p class="modal-name">kyoku</p>
 <p class="modal-title" id="modalText"></p>
-<p class="modal-sub" id="modalSub"></p>
 <div class="modal-btns">
 <a id="modalYes" href="#">continue</a>
 <button id="modalNo">stay</button>
@@ -68,7 +69,7 @@ check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> Â
 const enter=document.getElementById('enter');
 enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720)};
 const modal=document.getElementById('modal'),yes=document.getElementById('modalYes');
-document.querySelectorAll('.pills a,.bio a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();yes.href=a.href;document.getElementById('modalText').textContent='continue to '+a.dataset.name+'?';document.getElementById('modalSub').textContent=a.href.replace('https://','');document.getElementById('modalIcon').textContent=a.dataset.name[0].toUpperCase();modal.style.display='flex'}));
+document.querySelectorAll('.pills a,.bio a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();yes.href=a.href;document.getElementById('modalText').textContent='continue to '+a.dataset.name+'?';modal.style.display='flex'}));
 document.getElementById('modalNo').onclick=()=>modal.style.display='none';
 modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})}tick();setInterval(tick,1000);
