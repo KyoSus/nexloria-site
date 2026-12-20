@@ -2,46 +2,72 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ky0ku</title><link rel="icon" href="assets/pfp.jpg">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 body{min-height:100vh;background:#050507 url('assets/bg.jpg') center/cover fixed;color:#fff;cursor:url('assets/cursor.png') 2 2,auto;overflow:hidden}
 a,button{cursor:url('assets/cursor-pointer.png') 4 1,pointer}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:2}
-#enter{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:10;font-size:20px;letter-spacing:2px;transition:opacity .6s}
-main{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:3;padding:20px}
-.card{background:rgba(10,10,14,.72);border:1px solid rgba(255,51,85,.55);border-radius:20px;padding:34px 30px;width:min(430px,94vw);text-align:center;backdrop-filter:blur(10px);box-shadow:0 0 45px rgba(255,51,85,.25)}
-.pfp{width:128px;height:128px;border-radius:50%;object-fit:cover;border:3px solid #ff3355;box-shadow:0 0 25px rgba(255,51,85,.6)}
-h1{font-size:34px;margin:14px 0 6px;text-shadow:0 0 18px rgba(255,51,85,.8)}
-.bio{color:#d8d8e0;font-size:14px;line-height:1.6;margin-bottom:22px}
-.links{display:grid;gap:11px}
-.links a,.links button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;padding:13px;border-radius:12px;font-size:15px;transition:.2s}
-.links a:hover,.links button:hover{border-color:#ff3355;background:rgba(255,51,85,.16);transform:translateY(-1px)}
-.player{margin-top:22px;font-size:13px;color:#bbb}
-.player button{background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:38px;height:38px;font-size:15px;margin-bottom:7px}
-input[type=range]{width:75%;accent-color:#ff3355}
+#enter{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;z-index:10;font-size:28px;font-weight:700;letter-spacing:4px;transition:opacity .7s}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:3;padding:18px}
+.card{width:min(410px,94vw);background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.3);border-radius:19px;padding:25px 24px;text-align:center}
+.pfp{width:84px;height:84px;border-radius:50%;object-fit:cover}
+h1{font-size:22px;margin:14px 0 6px}
+.bio{color:rgba(255,255,255,.66);font-size:13.5px;line-height:1.5}
+.bio a{color:#fff;font-weight:700;text-decoration:none}.bio a:hover{text-decoration:underline}
+.clock{font-size:13px;font-weight:700;margin-top:8px}
+.player{margin-top:26px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:16px;text-align:left}
+.lyrics{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lyrics2{font-size:13px;color:rgba(255,255,255,.55);margin-top:3px}
+.now{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:13px;color:rgba(255,255,255,.6)}
+.now img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+.now b{color:#fff}.now .artist{color:#ff3355;font-weight:700}
+.bar{height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:#fff;border-radius:99px}
+.times{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.55);margin-top:5px}
+.controls{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.controls button{width:38px;height:29px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-size:13px}
+.controls button:hover{background:rgba(255,255,255,.16)}
+.credit{text-align:center;font-size:10.5px;color:rgba(255,255,255,.45);margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.pills a,.pills button{height:36px;padding:0 16px;display:inline-flex;align-items:center;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);border-radius:11px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.pills a:hover,.pills button:hover{background:rgba(255,255,255,.14)}
 </style></head><body>
-<div id="enter">click to enter ☾</div><canvas id="snow"></canvas>
+<div id="enter">集中</div><canvas id="snow"></canvas>
 <main><section class="card">
 <img class="pfp" src="assets/pfp.jpg" alt="ky0ku">
 <h1>ky0ku</h1>
-<p class="bio">nexloria owner — digital goods &amp; social growth<br>discord .kyoku_ · ig @nexloria.shop</p>
-<div class="links">
-<a href="https://nexloria.com" target="_blank" rel="noopener">nexloria.com</a>
-<a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">instagram</a>
-<button id="copyDiscord">discord — .kyoku_</button>
+<p class="bio">nexloria owner — digital goods &amp; social growth<br>
+check out <a href="https://nexloria.com" target="_blank" rel="noopener">nexloria</a> · ig <a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">@nexloria.shop</a></p>
+<div class="clock">my time: <span id="clock"></span></div>
+<div class="player">
+<div class="lyrics">krampus is coming to town…</div><div class="lyrics2">he knows when you're awake</div>
+<div class="now"><img src="assets/pfp.jpg" alt=""><span>Listening to <b>krampus is here</b> by <span class="artist">Myuu</span></span></div>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="times"><span id="cur">0:00</span><span id="dur">4:07</span></div>
+<div class="controls"><button id="back">⟲</button><button id="playBtn">❚❚</button><button id="fwd">⟳</button><button id="restart">⏭</button></div>
+<div class="credit">music by Myuu — free to use with credit</div>
 </div>
-<div class="player"><button id="playBtn">❚❚</button><div>krampus is here ☾</div>
-<input id="seek" type="range" min="0" max="100" value="0"></div>
+<div class="pills">
+<button id="copyDiscord">discord</button>
+<a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">instagram</a>
+<a href="https://nexloria.com" target="_blank" rel="noopener">nexloria</a>
+<a href="https://guns.lol/ky0ku" target="_blank" rel="noopener">guns.lol</a>
+</div>
 </section></main>
 <audio id="audio" src="assets/krampus.mp3" loop preload="auto"></audio>
 <script>
-const audio=document.getElementById('audio'),enter=document.getElementById('enter'),playBtn=document.getElementById('playBtn'),seek=document.getElementById('seek');
-enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),650);audio.play()};
+const audio=document.getElementById('audio'),enter=document.getElementById('enter'),playBtn=document.getElementById('playBtn');
+enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720);audio.play()};
 playBtn.onclick=()=>{audio.paused?audio.play():audio.pause();playBtn.textContent=audio.paused?'▶':'❚❚'};
-audio.ontimeupdate=()=>{if(audio.duration)seek.value=audio.currentTime/audio.duration*100};
-seek.oninput=()=>{if(audio.duration)audio.currentTime=seek.value/100*audio.duration};
-document.getElementById('copyDiscord').onclick=e=>{navigator.clipboard.writeText('.kyoku_');e.target.textContent='copied ✓';setTimeout(()=>e.target.textContent='discord — .kyoku_',1400)};
+document.getElementById('back').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-5);
+document.getElementById('fwd').onclick=()=>audio.currentTime+=5;
+document.getElementById('restart').onclick=()=>{audio.currentTime=0;audio.play();playBtn.textContent='❚❚'};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+audio.ontimeupdate=()=>{if(audio.duration){document.getElementById('fill').style.width=audio.currentTime/audio.duration*100+'%';document.getElementById('cur').textContent=fmt(audio.currentTime);document.getElementById('dur').textContent=fmt(audio.duration)}};
+document.getElementById('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration};
+document.getElementById('copyDiscord').onclick=e=>{navigator.clipboard.writeText('.kyoku_');e.target.textContent='copied ✓';setTimeout(()=>e.target.textContent='discord',1400)};
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})}tick();setInterval(tick,1000);
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,flakes=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.7,s:Math.random()*1.1+.35,d:Math.random()*1-.5}))}
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,s:Math.random()*1+.35,d:Math.random()*.8-.4}))}
 resize();addEventListener('resize',resize);
 (function snow(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';flakes.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=f.d;if(f.y>H){f.y=-5;f.x=Math.random()*W}if(f.x>W)f.x=0;if(f.x<0)f.x=W});requestAnimationFrame(snow)})();
 </script></body></html>
