@@ -30,6 +30,17 @@ h1{font-size:22px;margin:14px 0 6px}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
 .pills a,.pills button{height:36px;padding:0 16px;display:inline-flex;align-items:center;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);border-radius:11px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
 .pills a:hover,.pills button:hover{background:rgba(255,255,255,.14)}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(14px) saturate(1.2);z-index:20;align-items:center;justify-content:center;padding:20px}
+.modal-card{width:min(360px,92vw);text-align:center;padding:34px 28px 28px;border-radius:24px;background:linear-gradient(160deg,rgba(28,28,36,.92),rgba(10,10,14,.94));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14);animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.modal-icon{width:58px;height:58px;margin:0 auto 16px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:25px;color:#fff;background:linear-gradient(145deg,rgba(255,51,85,.85),rgba(140,10,40,.85));box-shadow:0 12px 30px rgba(255,51,85,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.modal-title{font-size:18px;font-weight:800;letter-spacing:.2px}
+.modal-sub{font-size:12.5px;color:rgba(255,255,255,.5);margin:7px 0 24px;word-break:break-all}
+.modal-btns{display:grid;gap:10px}
+#modalYes{padding:14px;border-radius:14px;background:linear-gradient(145deg,#ff3355,#c40f35);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 12px 28px rgba(255,51,85,.35);transition:.2s}
+#modalYes:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(255,51,85,.45)}
+#modalNo{padding:13px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:rgba(255,255,255,.85);font-weight:700;transition:.2s}
+#modalNo:hover{background:rgba(255,255,255,.11)}
 </style></head><body>
 <div id="enter">is this really what you wanted?</div><canvas id="snow"></canvas>
 <main><section class="card">
@@ -44,18 +55,20 @@ check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> Â
 <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a>
 </div>
 </section></main>
-<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:20;align-items:center;justify-content:center">
-<div style="background:rgba(12,12,16,.92);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:26px;width:min(340px,90vw);text-align:center">
-<p id="modalText" style="font-size:15px;margin-bottom:20px"></p>
-<div style="display:flex;gap:10px;justify-content:center">
-<a id="modalYes" href="#" style="padding:10px 22px;border-radius:10px;border:1px solid #ff3355;background:rgba(255,51,85,.18);color:#fff;font-weight:700;text-decoration:none">continue</a>
-<button id="modalNo" style="padding:10px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff">stay</button>
+<div id="modal">
+<div class="modal-card">
+<div class="modal-icon" id="modalIcon">â†—</div>
+<p class="modal-title" id="modalText"></p>
+<p class="modal-sub" id="modalSub"></p>
+<div class="modal-btns">
+<a id="modalYes" href="#">continue</a>
+<button id="modalNo">stay</button>
 </div></div></div>
 <script>
 const enter=document.getElementById('enter');
 enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720)};
 const modal=document.getElementById('modal'),yes=document.getElementById('modalYes');
-document.querySelectorAll('.pills a,.bio a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();yes.href=a.href;document.getElementById('modalText').textContent='continue to '+a.dataset.name+'?';modal.style.display='flex'}));
+document.querySelectorAll('.pills a,.bio a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();yes.href=a.href;document.getElementById('modalText').textContent='continue to '+a.dataset.name+'?';document.getElementById('modalSub').textContent=a.href.replace('https://','');document.getElementById('modalIcon').textContent=a.dataset.name[0].toUpperCase();modal.style.display='flex'}));
 document.getElementById('modalNo').onclick=()=>modal.style.display='none';
 modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})}tick();setInterval(tick,1000);
