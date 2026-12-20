@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ky0ku</title><link rel="icon" href="assets/pfp.jpg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{min-height:100vh;background:#050507 url('assets/bg.jpg') center/cover fixed;color:#fff;cursor:url('assets/cursor.png') 2 2,auto;overflow:hidden}
+a,button{cursor:url('assets/cursor-pointer.png') 4 1,pointer}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:2}
+#enter{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;z-index:10;font-size:28px;font-weight:700;letter-spacing:4px;transition:opacity .7s}
+main{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;z-index:3;padding:18px}
+.card{width:min(410px,94vw);background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.3);border-radius:19px;padding:25px 24px;text-align:center}
+.pfp{width:84px;height:84px;border-radius:50%;object-fit:cover}
+h1{font-size:22px;margin:14px 0 6px}
+.bio{color:rgba(255,255,255,.66);font-size:13.5px;line-height:1.5}
+.bio a{color:#fff;font-weight:700;text-decoration:none}.bio a:hover{text-decoration:underline}
+.clock{font-size:13px;font-weight:700;margin-top:8px}
+.player{margin-top:26px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:16px;text-align:left}
+.lyrics{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lyrics2{font-size:13px;color:rgba(255,255,255,.55);margin-top:3px}
+.now{display:flex;align-items:center;gap:10px;margin:16px 0 12px;font-size:13px;color:rgba(255,255,255,.6)}
+.now img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+.now b{color:#fff}.now .artist{color:#ff3355;font-weight:700}
+.bar{height:4px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:#fff;border-radius:99px}
+.times{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.55);margin-top:5px}
+.controls{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.controls button{width:38px;height:29px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;font-size:13px}
+.controls button:hover{background:rgba(255,255,255,.16)}
+.credit{text-align:center;font-size:10.5px;color:rgba(255,255,255,.45);margin-top:12px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:24px}
+.pills a,.pills button{height:36px;padding:0 16px;display:inline-flex;align-items:center;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);border-radius:11px;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.pills a:hover,.pills button:hover{background:rgba(255,255,255,.14)}
+</style></head><body>
+<div id="enter">is this really what you wanted?</div><canvas id="snow"></canvas>
+<main><section class="card">
+<img class="pfp" src="assets/pfp.jpg" alt="ky0ku">
+<h1>ky0ku</h1>
+<p class="bio">nexloria owner — digital goods &amp; social growth<br>
+check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> · ig <a href="https://instagram.com/nexloria.shop" data-name="Instagram">@nexloria.shop</a></p>
+<div class="clock">my time: <span id="clock"></span></div>
+<div class="pills">
+<a href="https://discord.com/users/799027175436058624" data-name="Discord">discord</a>
+<a href="https://instagram.com/nexloria.shop" data-name="Instagram">instagram</a>
+<a href="https://nexloria.com" data-name="nexloria.com">nexloria</a>
+</div>
+</section></main>
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:20;align-items:center;justify-content:center">
+<div style="background:rgba(12,12,16,.92);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:26px;width:min(340px,90vw);text-align:center">
+<p id="modalText" style="font-size:15px;margin-bottom:20px"></p>
+<div style="display:flex;gap:10px;justify-content:center">
+<a id="modalYes" href="#" style="padding:10px 22px;border-radius:10px;border:1px solid #ff3355;background:rgba(255,51,85,.18);color:#fff;font-weight:700;text-decoration:none">continue</a>
+<button id="modalNo" style="padding:10px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff">stay</button>
+</div></div></div>
+<script>
+const enter=document.getElementById('enter');
+enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720)};
+const modal=document.getElementById('modal'),yes=document.getElementById('modalYes');
+document.querySelectorAll('.pills a,.bio a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();yes.href=a.href;document.getElementById('modalText').textContent='continue to '+a.dataset.name+'?';modal.style.display='flex'}));
+document.getElementById('modalNo').onclick=()=>modal.style.display='none';
+modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})}tick();setInterval(tick,1000);
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,flakes=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,s:Math.random()*1+.35,d:Math.random()*.8-.4}))}
+resize();addEventListener('resize',resize);
+(function snow(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.92)';flakes.forEach(f=>{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill();f.y+=f.s;f.x+=f.d;if(f.y>H){f.y=-5;f.x=Math.random()*W}if(f.x>W)f.x=0;if(f.x<0)f.x=W});requestAnimationFrame(snow)})();
+</script></body></html>
