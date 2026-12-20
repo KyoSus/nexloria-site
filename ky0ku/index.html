@@ -56,7 +56,7 @@ const enter=document.getElementById('enter');
 enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720)};
 let dest='';const modal=document.getElementById('modal');
 document.querySelectorAll('.pills button').forEach(b=>b.onclick=()=>{dest=b.dataset.url;document.getElementById('modalText').textContent='continue to '+b.dataset.name+'?';modal.style.display='flex'});
-document.getElementById('modalYes').onclick=()=>{modal.style.display='none';window.open(dest,'_blank')};
+document.getElementById('modalYes').onclick=()=>{modal.style.display='none';window.location.href=dest};
 document.getElementById('modalNo').onclick=()=>modal.style.display='none';
 modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})}tick();setInterval(tick,1000);
