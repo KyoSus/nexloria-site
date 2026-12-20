@@ -38,16 +38,8 @@ h1{font-size:22px;margin:14px 0 6px}
 <p class="bio">nexloria owner — digital goods &amp; social growth<br>
 check out <button data-name="nexloria.com" data-url="https://nexloria.com">nexloria</button> · ig <a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">@nexloria.shop</a></p>
 <div class="clock">my time: <span id="clock"></span></div>
-<div class="player">
-<div class="lyrics">krampus is coming to town…</div><div class="lyrics2">he knows when you're awake</div>
-<div class="now"><img src="assets/pfp.jpg" alt=""><span>Listening to <b>krampus is here</b> by <span class="artist">Myuu</span></span></div>
-<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
-<div class="times"><span id="cur">0:00</span><span id="dur">4:07</span></div>
-<div class="controls"><button id="back">⟲</button><button id="playBtn">❚❚</button><button id="fwd">⟳</button><button id="restart">⏭</button></div>
-<div class="credit">music by Myuu — free to use with credit</div>
-</div>
 <div class="pills">
-<button data-name="Discord" data-url="https://discord.com/app">discord</button>
+<button data-name="Discord" data-url="https://discord.com/users/799027175436058624">discord</button>
 <button data-name="Instagram" data-url="https://instagram.com/nexloria.shop">instagram</button>
 <button data-name="nexloria.com" data-url="https://nexloria.com">nexloria</button>
 </div>
@@ -59,17 +51,9 @@ check out <button data-name="nexloria.com" data-url="https://nexloria.com">nexlo
 <button id="modalYes" style="padding:10px 22px;border-radius:10px;border:1px solid #ff3355;background:rgba(255,51,85,.18);color:#fff;font-weight:700">continue</button>
 <button id="modalNo" style="padding:10px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff">stay</button>
 </div></div></div>
-<audio id="audio" src="assets/krampus.mp3" loop preload="auto"></audio>
 <script>
-const audio=document.getElementById('audio'),enter=document.getElementById('enter'),playBtn=document.getElementById('playBtn');
-enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720);audio.play()};
-playBtn.onclick=()=>{audio.paused?audio.play():audio.pause();playBtn.textContent=audio.paused?'▶':'❚❚'};
-document.getElementById('back').onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-5);
-document.getElementById('fwd').onclick=()=>audio.currentTime+=5;
-document.getElementById('restart').onclick=()=>{audio.currentTime=0;audio.play();playBtn.textContent='❚❚'};
-const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-audio.ontimeupdate=()=>{if(audio.duration){document.getElementById('fill').style.width=audio.currentTime/audio.duration*100+'%';document.getElementById('cur').textContent=fmt(audio.currentTime);document.getElementById('dur').textContent=fmt(audio.duration)}};
-document.getElementById('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration};
+const enter=document.getElementById('enter');
+enter.onclick=()=>{enter.style.opacity=0;setTimeout(()=>enter.remove(),720)};
 let dest='';const modal=document.getElementById('modal');
 document.querySelectorAll('.pills button').forEach(b=>b.onclick=()=>{dest=b.dataset.url;document.getElementById('modalText').textContent='continue to '+b.dataset.name+'?';modal.style.display='flex'});
 document.getElementById('modalYes').onclick=()=>{modal.style.display='none';window.open(dest,'_blank')};
