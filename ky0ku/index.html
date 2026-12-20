@@ -36,7 +36,7 @@ h1{font-size:22px;margin:14px 0 6px}
 <img class="pfp" src="assets/pfp.jpg" alt="ky0ku">
 <h1>ky0ku</h1>
 <p class="bio">nexloria owner — digital goods &amp; social growth<br>
-check out <a href="https://nexloria.com" target="_blank" rel="noopener">nexloria</a> · ig <a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">@nexloria.shop</a></p>
+check out <button data-name="nexloria.com" data-url="https://nexloria.com">nexloria</button> · ig <a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">@nexloria.shop</a></p>
 <div class="clock">my time: <span id="clock"></span></div>
 <div class="player">
 <div class="lyrics">krampus is coming to town…</div><div class="lyrics2">he knows when you're awake</div>
@@ -47,11 +47,18 @@ check out <a href="https://nexloria.com" target="_blank" rel="noopener">nexloria
 <div class="credit">music by Myuu — free to use with credit</div>
 </div>
 <div class="pills">
-<button id="copyDiscord">discord</button>
-<a href="https://instagram.com/nexloria.shop" target="_blank" rel="noopener">instagram</a>
-<a href="https://nexloria.com" target="_blank" rel="noopener">nexloria</a>
+<button data-name="Discord" data-url="https://discord.com/app">discord</button>
+<button data-name="Instagram" data-url="https://instagram.com/nexloria.shop">instagram</button>
+<button data-name="nexloria.com" data-url="https://nexloria.com">nexloria</button>
 </div>
 </section></main>
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:20;align-items:center;justify-content:center">
+<div style="background:rgba(12,12,16,.92);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:26px;width:min(340px,90vw);text-align:center">
+<p id="modalText" style="font-size:15px;margin-bottom:20px"></p>
+<div style="display:flex;gap:10px;justify-content:center">
+<button id="modalYes" style="padding:10px 22px;border-radius:10px;border:1px solid #ff3355;background:rgba(255,51,85,.18);color:#fff;font-weight:700">continue</button>
+<button id="modalNo" style="padding:10px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff">stay</button>
+</div></div></div>
 <audio id="audio" src="assets/krampus.mp3" loop preload="auto"></audio>
 <script>
 const audio=document.getElementById('audio'),enter=document.getElementById('enter'),playBtn=document.getElementById('playBtn');
@@ -63,7 +70,11 @@ document.getElementById('restart').onclick=()=>{audio.currentTime=0;audio.play()
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 audio.ontimeupdate=()=>{if(audio.duration){document.getElementById('fill').style.width=audio.currentTime/audio.duration*100+'%';document.getElementById('cur').textContent=fmt(audio.currentTime);document.getElementById('dur').textContent=fmt(audio.duration)}};
 document.getElementById('bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(audio.duration)audio.currentTime=(e.clientX-r.left)/r.width*audio.duration};
-document.getElementById('copyDiscord').onclick=e=>{navigator.clipboard.writeText('.kyoku_');e.target.textContent='copied ✓';setTimeout(()=>e.target.textContent='discord',1400)};
+let dest='';const modal=document.getElementById('modal');
+document.querySelectorAll('.pills button').forEach(b=>b.onclick=()=>{dest=b.dataset.url;document.getElementById('modalText').textContent='continue to '+b.dataset.name+'?';modal.style.display='flex'});
+document.getElementById('modalYes').onclick=()=>{modal.style.display='none';window.open(dest,'_blank')};
+document.getElementById('modalNo').onclick=()=>modal.style.display='none';
+modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
 function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York'})}tick();setInterval(tick,1000);
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,flakes=[];
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:150},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.7,s:Math.random()*1+.35,d:Math.random()*.8-.4}))}
