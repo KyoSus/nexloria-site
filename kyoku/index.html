@@ -78,8 +78,16 @@ body.layout-wide .card{width:min(560px,94vw)}
 .trail{position:fixed;pointer-events:none;z-index:30;color:#fff;text-shadow:0 0 8px #ff3355;animation:trail .9s ease-out forwards}
 @keyframes trail{to{opacity:0;transform:translateY(-26px) rotate(40deg) scale(.4)}}
 .burst{position:fixed;pointer-events:none;z-index:30;width:7px;height:7px;border-radius:50%;background:#ff3355;box-shadow:0 0 12px #ff3355}
+h1{font-size:42px}
+.bio{font-size:17px;line-height:1.65;font-weight:600;color:rgba(255,255,255,.88)}
+.clock{font-size:16px}
+.pills a{font-size:16px;padding:14px 22px}
+.views{font-size:13px}
+.widget b{font-size:16px}.widget small{font-size:13px}
+.info{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.info span{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;background:rgba(255,51,85,.13);border:1px solid rgba(255,51,85,.35);color:#ffb3c2}
 </style></head><body>
-<div id="enter">is this really what you wanted?</div><video class="bgvid" autoplay muted loop playsinline poster="assets/bg.jpg"><source src="assets/bg.mp4" type="video/mp4"></video><canvas id="snow"></canvas><div class="fog"></div>
+<div id="enter">is this really what you wanted?</div><canvas id="snow"></canvas><div class="fog"></div>
 <main><section class="card">
 <img class="pfp" src="assets/pfp.jpg" alt="kyoku">
 <h1>kyoku <span class="badge">owner</span></h1>
@@ -92,6 +100,7 @@ check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> �
 <a href="https://instagram.com/nexloria.shop" data-name="Instagram">instagram</a>
 <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a>
 </div>
+<div class="info"><span>social growth</span><span>streaming</span><span>game accounts</span><span>exchanges</span></div>
 <div class="widget" id="discordCard"><span class="dot" id="dcDot"></span><div><b>.kyoku_</b><small id="dcStatus">discord · checking status…</small></div></div>
 <div class="widget" id="spotifyCard" style="display:none"><span>♪</span><div><b id="spSong"></b><small id="spArtist"></small></div></div>
 <div class="socials">
