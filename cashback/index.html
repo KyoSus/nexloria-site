@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cashback Stores — Nexloria</title><meta name="description" content="Supported cashback stores, limits and timeframes.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Space Grotesk',sans-serif;background:#071426;color:#fff8ec;min-height:100vh}
+body:before{content:"";position:fixed;top:0;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#e63946 0 40px,#ffd166 40px 80px,#2a9d5c 80px 120px);z-index:5}
+.wrap{max-width:1100px;margin:auto;padding:48px 20px 70px}h1{font-family:Cinzel,serif;font-size:clamp(34px,6vw,58px);margin:0;background:linear-gradient(90deg,#ffd166,#fff,#e63946);-webkit-background-clip:text;color:transparent}
+.sub{color:#cfd8e6;font-size:17px}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}input,select{padding:13px 16px;border-radius:12px;border:1px solid rgba(255,209,102,.45);background:#0f2542;color:#fff;font:inherit;font-weight:600}input{flex:1;min-width:220px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.chip{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#0a1c33;color:#fff;cursor:pointer;font:inherit;font-weight:700}.chip.on{background:#ffd166;color:#071426;border-color:#ffd166}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.card{background:rgba(15,37,66,.92);border:1px solid rgba(255,209,102,.28);border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 4px;font-size:19px}.cat{color:#7ee2a8;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.rows{margin-top:12px;display:grid;gap:7px;color:#e8eef8}.rows b{color:#ffd166}.note{color:#ffb3ba;font-weight:700}.count{color:#aebbd0;margin:10px 0}
+a{color:#ffd166}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.home{font-weight:700;text-decoration:none;border:1px solid rgba(255,209,102,.5);padding:10px 16px;border-radius:999px}
+</style></head><body><div class="wrap">
+<div class="top"><div><h1>Cashback Stores</h1><p class="sub">Supported stores, order limits, item limits &amp; timeframes. Message before ordering.</p></div><a class="home" href="/">← Nexloria</a></div>
+<div class="bar"><input id="q" placeholder="Search stores… ( / )"><select id="sort"><option value="name">Sort: Name</option><option value="limit">Sort: $ Limit</option><option value="time">Sort: Fastest</option></select></div>
+<div class="chips" id="chips"></div><p class="count" id="count"></p><div class="grid" id="grid"></div>
+<p style="margin-top:34px;color:#cfd8e6">Order via <a href="/order/">order page</a> · Discord <b>.kyoku_</b> · Telegram <a href="https://t.me/kyo_kyx">@kyo_kyx</a></p>
+</div><script>
+const DATA=`Electronics|Govee|500|Any|3-5 days|
+Electronics|Ring.com|1000|50 (no bundles)|3-5 days|
+Electronics|HyperX.com|500|1|3-5 days|
+Electronics|OhSnap|150|Any|1 week|
+Clothing|TheRealReal|500|1|3-5 days|
+Clothing|Fanatics.com|1000|15|3-7 days|
+Clothing|Uniqlo.com|300|Any|1-3 days|
+Clothing|Hm.com|500|Any|1-3 days|
+Clothing|Aloyoga.com|500|Any|1-3 days|
+Clothing|GymShark|1000|Any|1-3 days|
+Clothing|Calvin Klein|200|Any|1-3 days|
+Clothing|Skims|500|Any|1-3 days|
+Clothing|Ascis|250|1|1-3 days|
+Clothing|Lululemon|500|Any|1-3 days|
+Clothing|Hollister|500|Any|3-5 days|
+Clothing|Timberland|300|1|1-3 days|
+Clothing|HugoBoss|500|Any|1 week|
+Clothing|OnCloud|200|1|1 week|
+Clothing|GarageClothing|300|Any|1-3 days|
+Clothing|FinishLine|500|Less items best|3-5 days|
+Clothing|FashionNova|500|Any|1-3 days|
+Clothing|Reima|200|Any|1-3 days|
+Clothing|Simon|300|Any|1-3 days|
+Clothing|Revolve|400|Any|1-3 days|
+Clothing|Birkenstock|200|1|3-5 days|
+Clothing|Puma|400|Any|2-3 days|
+Clothing|Journeys|200|Any|1-3 days|
+Clothing|Khols|200|1|3-5 days|
+Clothing|Vans|200|Any|1-3 days|
+Clothing|Ekkovision|100|Any|1-3 days|
+Clothing|Durango Boots|200|1|3-5 days|
+Clothing|GAP|200|—|3-5 days|
+Fragrance|FragranceNet.com|500|—|3-5 days|
+Fragrance|Crownedskin.com|100|—|1-3 days|
+Home|Nectarsleep|3000|1|Instant|
+Home|VineVida|500|Any|1-3 days|
+Home|BranchFurniture|500|Any|1-3 days|
+Home|BareHome|100|Any|1-3 days|
+Home|Dyson|2000|1|2-3 days|Replacement only
+Home|Gunmagwarehouse|300|No limit|3-5 days|
+Misc|Iherb.com|650|?|3-5 days|
+Misc|Ridge Wallet|300|Any|1-3 days|
+Misc|Academy|200|Less items best|1-3 days|
+Misc|Ledger (Crypto)|300|1|1-3 days|
+Misc|Salt and Stone|500|Any|1-3 days|
+Misc|Fitshop|200|Any|3-5 days|
+Misc|Otterbox|100|1|1-3 days|
+Misc|VitaCost|200|Any|Instant|
+Misc|Sam's Club|3000|1|4-6 days|
+Misc|Ifixit|150|Any|3-5 days|
+Misc|Philips|1500|5|3-5 days|
+Automotive|AutoZone|500|Less items best|1 week|
+Automotive|1A Autoparts|500|Less items best|1-3 days|
+Jewelry|Swarvorski|350|Any|3-5 days|
+Jewelry|Pandora|350|Any|1-3 days|
+Makeup|Sephora.com|2000|No limit|14-30 days|
+Makeup|Manscape|300|1|3-5 days|
+Makeup|Channel|500|Any|3-5 days|Fragrance only
+Flowers|1800flowers.com|300|3|Instant|
+Food|Walgreens|100|Any|Instant|
+Food|HelloFresh|400|Any|1-3 days|
+Food|Factor75|200|Any|1-3 days|
+Food|Oats Overnight|100|Any|1-3 days|`.trim().split('\n').map(l=>{let[a,b,c,d,e,f]=l.split('|');return{cat:a,name:b,limit:+c,items:d,time:e,note:f||''}});
+let cat='All';const cats=['All',...new Set(DATA.map(x=>x.cat))];
+chips.innerHTML=cats.map(c=>`<button class="chip${c=='All'?' on':''}" data-c="${c}">${c}</button>`).join('');
+chips.onclick=e=>{if(!e.target.dataset.c)return;cat=e.target.dataset.c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c==cat));render()};
+q.oninput=render;sort.onchange=render;
+document.onkeydown=e=>{if(e.key=='/'){e.preventDefault();q.focus()}if(e.key=='Escape'){q.value='';render()}};
+function days(t){return t=='Instant'?0:parseInt(t)||99}
+function render(){let list=DATA.filter(x=>(cat=='All'||x.cat==cat)&&x.name.toLowerCase().includes(q.value.toLowerCase()));
+list.sort((a,b)=>sort.value=='limit'?b.limit-a.limit:sort.value=='time'?days(a.time)-days(b.time):a.name.localeCompare(b.name));
+count.textContent=list.length+' stores';
+grid.innerHTML=list.map(x=>`<div class="card"><div class="cat">${x.cat}</div><h3>${x.name}</h3><div class="rows"><span>$ Limit <b>$${x.limit.toLocaleString()}</b></span><span>Items <b>${x.items}</b></span><span>Time <b>${x.time}</b></span>${x.note?`<span class="note">${x.note}</span>`:''}</div></div>`).join('')||'<p>No stores found.</p>'}
+render();
+</script></body></html>
