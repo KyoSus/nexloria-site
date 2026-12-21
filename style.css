@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap');
 
 :root {
-  --bg: #080a0f;
-  --bg2: #0e1118;
-  --surface: #13181f;
-  --border: rgba(255,255,255,0.07);
-  --accent: #7effc4;
-  --accent2: #4fd9ff;
-  --text: #e8eaf0;
-  --muted: #5a6070;
+  --bg: #071426;
+  --bg2: #0a1c33;
+  --surface: #0f2542;
+  --border: rgba(255,209,102,0.18);
+  --accent: #ffd166;
+  --accent2: #e63946;
+  --text: #f7f3e8;
+  --muted: #a8b6c8;
   --radius: 14px;
 }
 
@@ -19,7 +19,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 400;
   line-height: 1.6;
   opacity: 0;
@@ -36,7 +36,7 @@ body.show { opacity: 1; }
   left: 12px;
   z-index: 1200;
   background: var(--accent);
-  color: #080a0f;
+  color: #071426;
   text-decoration: none;
   padding: 8px 12px;
   border-radius: 8px;
@@ -72,7 +72,7 @@ nav {
 }
 
 nav .logo {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 800;
   font-size: 1.1rem;
   color: var(--accent);
@@ -115,7 +115,7 @@ nav a:not(.logo).active {
   content: '';
   position: absolute;
   width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(126,255,196,0.07) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(255,209,102,0.07) 0%, transparent 70%);
   top: 50%; left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -127,11 +127,11 @@ nav a:not(.logo).active {
   border: 2px solid var(--border);
   margin-bottom: 28px;
   object-fit: cover;
-  box-shadow: 0 0 40px rgba(126,255,196,0.15);
+  box-shadow: 0 0 40px rgba(255,209,102,0.15);
 }
 
 .hero h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 800;
   font-size: clamp(3rem, 10vw, 6.5rem);
   letter-spacing: -0.02em;
@@ -172,7 +172,7 @@ nav a:not(.logo).active {
   gap: 8px;
   padding: 12px 26px;
   border-radius: 10px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 500;
   font-size: 0.9rem;
   text-decoration: none;
@@ -184,12 +184,12 @@ nav a:not(.logo).active {
 
 .btn-primary {
   background: var(--accent);
-  color: #080a0f;
+  color: #071426;
 }
 .btn-primary:hover {
   background: #5deeaa;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(126,255,196,0.25);
+  box-shadow: 0 8px 24px rgba(255,209,102,0.25);
 }
 
 .btn-secondary {
@@ -236,7 +236,7 @@ nav a:not(.logo).active {
 }
 
 .section-label {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -246,7 +246,7 @@ nav a:not(.logo).active {
 }
 
 .section-title {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 700;
   font-size: clamp(1.6rem, 4vw, 2.4rem);
   letter-spacing: -0.02em;
@@ -263,12 +263,12 @@ nav a:not(.logo).active {
 }
 
 .card:hover {
-  border-color: rgba(126,255,196,0.2);
+  border-color: rgba(255,209,102,0.2);
   transform: translateY(-3px);
 }
 
 .card h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 700;
   font-size: 1.05rem;
   margin-bottom: 6px;
@@ -294,7 +294,7 @@ nav a:not(.logo).active {
 }
 
 .pricing-block h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 700;
   font-size: 1rem;
   margin-bottom: 14px;
@@ -317,7 +317,7 @@ nav a:not(.logo).active {
 .price-row .amount {
   color: var(--accent);
   font-weight: 600;
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-size: 0.9rem;
 }
 
@@ -332,9 +332,9 @@ nav a:not(.logo).active {
 
 .fee-table-header {
   padding: 14px 20px;
-  background: rgba(126,255,196,0.05);
+  background: rgba(255,209,102,0.05);
   border-bottom: 1px solid var(--border);
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.05em;
@@ -372,7 +372,7 @@ nav a:not(.logo).active {
 }
 
 .payment-card .pay-label {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 600;
   font-size: 0.85rem;
   min-width: 70px;
@@ -385,7 +385,7 @@ nav a:not(.logo).active {
   border-radius: 8px;
   padding: 8px 14px;
   color: var(--muted);
-  font-family: 'DM Mono', monospace, 'DM Sans', sans-serif;
+  font-family: 'Space Grotesk', monospace, 'Space Grotesk', sans-serif;
   font-size: 0.78rem;
   cursor: pointer;
   min-width: 0;
@@ -410,7 +410,7 @@ nav a:not(.logo).active {
   padding: 7px 14px;
   font-size: 0.78rem;
   cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   transition: all 0.2s;
   white-space: nowrap;
 }
@@ -426,7 +426,7 @@ nav a:not(.logo).active {
   bottom: 28px; left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: var(--accent);
-  color: #080a0f;
+  color: #071426;
   font-weight: 600;
   font-size: 0.82rem;
   padding: 10px 20px;
@@ -451,7 +451,7 @@ nav a:not(.logo).active {
 }
 
 .contact-wrap h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 800;
   font-size: clamp(2rem, 6vw, 3rem);
   margin-bottom: 10px;
@@ -479,7 +479,7 @@ nav a:not(.logo).active {
 }
 
 .social-card:hover {
-  border-color: rgba(126,255,196,0.3);
+  border-color: rgba(255,209,102,0.3);
   transform: translateY(-3px);
   box-shadow: 0 8px 30px rgba(0,0,0,0.3);
 }
@@ -487,14 +487,14 @@ nav a:not(.logo).active {
 .social-icon {
   width: 40px; height: 40px;
   border-radius: 10px;
-  background: rgba(126,255,196,0.08);
+  background: rgba(255,209,102,0.08);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.2rem;
   flex-shrink: 0;
 }
 
 .social-info { text-align: left; }
-.social-info .platform { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+.social-info .platform { font-family: 'Cinzel', sans-serif; font-weight: 700; font-size: 0.9rem; }
 .social-info .handle { color: var(--muted); font-size: 0.82rem; margin-top: 1px; }
 
 .social-arrow { margin-left: auto; color: var(--muted); font-size: 0.9rem; }
@@ -507,7 +507,7 @@ nav a:not(.logo).active {
 }
 
 .calc-wrap h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 800;
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   letter-spacing: -0.02em;
@@ -551,7 +551,7 @@ nav a:not(.logo).active {
   border-radius: 10px;
   padding: 12px 16px;
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-size: 0.95rem;
   appearance: none;
   transition: border-color 0.2s;
@@ -567,8 +567,8 @@ nav a:not(.logo).active {
 }
 
 .calc-result {
-  background: rgba(126,255,196,0.05);
-  border: 1px solid rgba(126,255,196,0.15);
+  background: rgba(255,209,102,0.05);
+  border: 1px solid rgba(255,209,102,0.15);
   border-radius: 12px;
   padding: 20px;
   margin-top: 20px;
@@ -591,7 +591,7 @@ nav a:not(.logo).active {
   padding-top: 12px;
   font-weight: 600;
   color: var(--accent);
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-size: 1rem;
 }
 
@@ -668,7 +668,7 @@ footer {
 }
 
 .faq-item h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-size: 0.95rem;
   margin-bottom: 6px;
 }
@@ -702,7 +702,7 @@ footer {
 }
 
 .how-step h3 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   margin-bottom: 6px;
   font-size: 0.95rem;
 }
@@ -713,7 +713,7 @@ footer {
 }
 
 .legal h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-size: 1rem;
   margin-top: 20px;
   margin-bottom: 8px;
@@ -731,7 +731,7 @@ footer {
 }
 
 .order-wrap h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Cinzel', sans-serif;
   font-weight: 800;
   font-size: clamp(1.8rem, 5vw, 2.6rem);
   letter-spacing: -0.02em;
@@ -759,8 +759,8 @@ footer {
 .payment-notice {
   margin-top: 8px;
   padding: 12px 14px;
-  background: rgba(126,255,196,0.05);
-  border: 1px solid rgba(126,255,196,0.2);
+  background: rgba(255,209,102,0.05);
+  border: 1px solid rgba(255,209,102,0.2);
   border-radius: 10px;
   color: var(--text);
   font-size: 0.86rem;
@@ -769,8 +769,8 @@ footer {
 
 .order-success {
   margin-top: 14px;
-  background: rgba(126,255,196,0.05);
-  border: 1px solid rgba(126,255,196,0.2);
+  background: rgba(255,209,102,0.05);
+  border: 1px solid rgba(255,209,102,0.2);
   border-radius: 12px;
   padding: 14px;
   color: var(--text);
@@ -841,10 +841,10 @@ footer {
     z-index: 1100;
     display: block;
     background: var(--accent);
-    color: #080a0f;
+    color: #071426;
     text-decoration: none;
     text-align: center;
-    font-family: 'Syne', sans-serif;
+    font-family: 'Cinzel', sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
     border-radius: 12px;
@@ -875,3 +875,15 @@ footer {
 .order-quote { padding: 18px; margin-bottom: 24px; border: 1px solid var(--border); border-radius: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .order-quote p { margin-bottom: 12px; }
 #payment-addresses { scroll-margin-top: 100px; }
+
+/* NYC Christmas theme accents */
+:root{--gold:#ffd166;--red:#e63946;--green:#2a9d5c;}
+body{background-color:#071426;background-image:radial-gradient(circle at 12% 18%,rgba(255,255,255,.55) 0 1.5px,transparent 2px),radial-gradient(circle at 78% 8%,rgba(255,255,255,.45) 0 1.2px,transparent 1.8px),radial-gradient(circle at 42% 64%,rgba(255,255,255,.35) 0 1.4px,transparent 2px),radial-gradient(circle at 90% 52%,rgba(255,209,102,.5) 0 1.3px,transparent 2px),linear-gradient(180deg,#0a1c33 0%,#071426 55%,#05101f 100%);background-size:220px 220px,300px 300px,260px 260px,340px 340px,100% 100%;background-attachment:fixed;}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:6px;z-index:9999;pointer-events:none;background:repeating-linear-gradient(90deg,#e63946 0 20px,#ffd166 20px 40px,#2a9d5c 40px 60px);box-shadow:0 2px 14px rgba(255,209,102,.35);}
+h1,h2,h3,.logo{font-family:'Cinzel',serif;letter-spacing:.02em;}
+body,button,input,select,textarea{font-family:'Space Grotesk',sans-serif;}
+a{color:#ffd166;}
+.btn-primary{background:linear-gradient(135deg,#ffd166,#e63946);color:#071426!important;border-color:rgba(255,209,102,.55);}
+.card,.step,.faq-item{border-color:rgba(255,209,102,.18);}
+.card:hover{border-color:rgba(42,157,92,.65);}
+::selection{background:#e63946;color:#fff;}
