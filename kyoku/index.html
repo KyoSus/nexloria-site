@@ -161,7 +161,7 @@ const lines=['nexloria owner — digital goods & social growth','followers · li
 setInterval(()=>{const t=lines[li];ci+=del?-1:1;document.getElementById('typewriter').textContent=t.slice(0,ci);
 if(!del&&ci===t.length){del=true;ci=t.length+18}else if(del&&ci<=0){del=false;li=(li+1)%lines.length;ci=0}},55);
 // views
-fetch('https://api.counterapi.dev/v1/nexloria-kyoku/views/up').then(r=>r.json()).then(d=>document.getElementById('viewCount').textContent=(d.count||d.value||0).toLocaleString()).catch(()=>document.getElementById('viewCount').textContent='—');
+fetch('https://abacus.jasoncameron.dev/hit/nexloria-kyoku/views').then(r=>r.json()).then(d=>document.getElementById('viewCount').textContent=(d.count||d.value||0).toLocaleString()).catch(()=>document.getElementById('viewCount').textContent='—');
 // discord + spotify via lanyard
 fetch('https://api.lanyard.rest/v1/users/799027175436058624').then(r=>r.json()).then(({data})=>{
  const colors={online:'#3ba55d',idle:'#faa81a',dnd:'#ed4245',offline:'#747f8d'};
