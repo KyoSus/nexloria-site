@@ -69,11 +69,12 @@ body.layout-wide .card{width:min(560px,94vw)}
 @keyframes trail{to{opacity:0;transform:translateY(-26px) rotate(40deg) scale(.4)}}
 .burst{position:fixed;pointer-events:none;z-index:30;width:7px;height:7px;border-radius:50%;background:#ff3355;box-shadow:0 0 12px #ff3355}
 </style></head><body>
-<div id="enter">is this really what you wanted?</div><canvas id="snow"></canvas><div class="fog"></div>
+<div id="enter">is this really what you wanted?</div><video class="bgvid" autoplay muted loop playsinline poster="assets/bg.jpg"><source src="assets/bg.mp4" type="video/mp4"></video><canvas id="snow"></canvas><div class="fog"></div>
 <main><section class="card">
-<img class="pfp" src="assets/pfp.jpg" alt="ky0ku">
-<h1>ky0ku</h1>
-<p class="bio">nexloria owner — digital goods &amp; social growth<br>
+<img class="pfp" src="assets/pfp.jpg" alt="kyoku">
+<h1>kyoku <span class="badge">owner</span></h1>
+<p class="views">👁 <span id="viewCount">—</span> views</p>
+<p class="bio"><span id="typewriter"></span><span class="caret">|</span><br>
 check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> · ig <a href="https://instagram.com/nexloria.shop" data-name="Instagram">@nexloria.shop</a></p>
 <div class="clock">my time: <span id="clock"></span></div>
 <div class="pills">
@@ -81,6 +82,22 @@ check out <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a> �
 <a href="https://instagram.com/nexloria.shop" data-name="Instagram">instagram</a>
 <a href="https://nexloria.com" data-name="nexloria.com">nexloria</a>
 </div>
+<div class="widget" id="discordCard"><span class="dot" id="dcDot"></span><div><b>.kyoku_</b><small id="dcStatus">discord · checking status…</small></div></div>
+<div class="widget" id="spotifyCard" style="display:none"><span>♪</span><div><b id="spSong"></b><small id="spArtist"></small></div></div>
+<div class="socials">
+<a href="https://discord.com/users/799027175436058624" data-name="Discord" title="Discord">💬</a>
+<a href="https://instagram.com/nexloria.shop" data-name="Instagram" title="Instagram">◎</a>
+<a href="https://nexloria.com" data-name="nexloria.com" title="Nexloria">✦</a>
+<a href="https://paypal.me/justskays" data-name="PayPal" title="PayPal">P</a>
+</div>
+<div class="crypto">
+<button data-copy="bc1q4r68vmes4elsnjk0j895svf0aq6t0xrukaeahc">₿ BTC</button>
+<button data-copy="0x7952c05673119766f9c56c78c568b4d4507721f1">Ξ ETH</button>
+<button data-copy="9FQLcQ7gsrA5CL79ViDrFT7sD5HYfUiXvdQXZMnTnNQY">◎ SOL</button>
+<button data-copy="ltc1q454wk3qztj3va6zs0aa8q5rpv8j2hnh6u27xw4">Ł LTC</button>
+</div>
+<p class="copied" id="copied"></p>
+<div class="layouts"><button data-layout="center">●</button><button data-layout="left">●</button><button data-layout="wide">●</button></div>
 </section></main>
 <div id="modal">
 <div class="modal-card">
